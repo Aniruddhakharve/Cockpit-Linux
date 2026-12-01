@@ -136,6 +136,7 @@ flowchart LR
 Cockpit-Linux/
 ├── README.md                                      # Portfolio overview, architecture, walkthrough & evidence
 ├── LICENSE                                        # Repository license
+├── .gitignore                                     # Ignore OS and editor
 ├── assets/
 │   └── diagrams/
 │       ├── cockpit-architecture.svg               # Animated end-to-end architecture diagram
