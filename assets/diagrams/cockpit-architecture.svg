@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" role="img" aria-labelledby="t1 d1">
+  <title id="t1">Cockpit End-to-End Architecture on CentOS Stream 10</title>
+  <desc id="d1">Animated request flow from Admin Browser over HTTPS port 9090 through firewalld and systemd socket activation to cockpit-ws, cockpit-bridge, native Linux APIs, and PCP telemetry.</desc>
+  <defs>
+    <filter id="glow-blue" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#d29922"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 Z" fill="#3fb950"/>
+    </marker>
+    <path id="p1" d="M 190 215 L 260 215"/>
+    <path id="p2" d="M 430 215 L 500 215"/>
+    <path id="p3" d="M 730 185 L 810 145"/>
+    <path id="p4" d="M 730 245 L 810 295"/>
+  </defs>
+
+  <rect width="1100" height="400" rx="14" fill="#0d1117"/>
+  <text x="32" y="38" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" font-weight="700">Cockpit Web Console Architecture — CentOS Stream 10 (Host: Alpha)</text>
+  <text x="32" y="58" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="12">HTTPS :9090  |  firewalld  |  systemd Socket Activation (32K idle)  |  Cockpit 372  |  PCP</text>
+
+  <!-- Live status indicator -->
+  <circle cx="1015" cy="34" r="5" fill="#3fb950">
+    <animate attributeName="opacity" values="1;0.25;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="1028" y="38" fill="#3fb950" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700">ACTIVE</text>
+
+  <!-- Host Boundary -->
+  <rect x="240" y="78" width="836" height="300" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="256" y="100" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">CentOS Stream 10 VM (Alpha — 192.168.93.131/24 • ens33 • Kernel 6.12.0-277.el10.x86_64)</text>
+
+  <!-- Card 1: Admin Browser -->
+  <rect x="24" y="135" width="166" height="160" rx="10" fill="#161b22" stroke="#58a6ff" stroke-width="1.6"/>
+  <rect x="34" y="142" width="146" height="4" rx="2" fill="#58a6ff"/>
+  <text x="107" y="172" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Admin Browser</text>
+  <text x="107" y="198" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">HTTPS :9090</text>
+  <text x="107" y="220" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">192.168.93.131</text>
+  <text x="107" y="246" text-anchor="middle" fill="#8b949e" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Self-signed TLS</text>
+  <text x="107" y="266" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">cockpitadmin</text>
+
+  <!-- Card 2: firewalld -->
+  <rect x="260" y="135" width="170" height="160" rx="10" fill="#161b22" stroke="#d29922" stroke-width="1.6"/>
+  <rect x="270" y="142" width="150" height="4" rx="2" fill="#d29922"/>
+  <text x="345" y="172" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">firewalld</text>
+  <text x="345" y="198" text-anchor="middle" fill="#e3b341" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">service: cockpit</text>
+  <text x="345" y="220" text-anchor="middle" fill="#c9d1d9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Allows 9090/tcp</text>
+  <text x="345" y="244" text-anchor="middle" fill="#8b949e" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Persistent zone rule</text>
+  <text x="345" y="266" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">ssh • http • cockpit</text>
+
+  <!-- Card 3: systemd + cockpit-ws/bridge -->
+  <rect x="500" y="125" width="230" height="180" rx="10" fill="#161b22" stroke="#a371f7" stroke-width="1.6"/>
+  <rect x="510" y="132" width="210" height="4" rx="2" fill="#a371f7"/>
+  <text x="615" y="160" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">systemd (PID 1)</text>
+  <text x="615" y="182" text-anchor="middle" fill="#d2a8ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">cockpit.socket (32K idle)</text>
+  <line x1="520" y1="196" x2="710" y2="196" stroke="#30363d" stroke-width="1"/>
+  <text x="615" y="218" text-anchor="middle" fill="#c9d1d9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="12" font-weight="600">On-Demand Spawn</text>
+  <text x="615" y="240" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">cockpit-ws (HTTPS UI)</text>
+  <text x="615" y="260" text-anchor="middle" fill="#58a6ff" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">cockpit-bridge (API)</text>
+  <text x="615" y="284" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">cockpit-ws-selinux Enforcing</text>
+
+  <!-- Card 4: Native Linux APIs -->
+  <rect x="810" y="114" width="246" height="114" rx="10" fill="#161b22" stroke="#3fb950" stroke-width="1.6"/>
+  <rect x="820" y="121" width="226" height="4" rx="2" fill="#3fb950"/>
+  <text x="933" y="148" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">Native Linux Subsystems</text>
+  <text x="933" y="172" text-anchor="middle" fill="#7ee787" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">systemd (sshd.service)</text>
+  <text x="933" y="192" text-anchor="middle" fill="#c9d1d9" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">journald • NetworkManager</text>
+  <text x="933" y="212" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">Web Terminal (Bash)</text>
+
+  <!-- Card 5: PCP Telemetry -->
+  <rect x="810" y="248" width="246" height="114" rx="10" fill="#161b22" stroke="#39c5cf" stroke-width="1.6"/>
+  <rect x="820" y="255" width="226" height="4" rx="2" fill="#39c5cf"/>
+  <text x="933" y="282" text-anchor="middle" fill="#f0f6fc" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" font-weight="700">PCP Telemetry (pcp)</text>
+  <text x="933" y="306" text-anchor="middle" fill="#56d4dd" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11">pmcd + pmlogger (2.8M)</text>
+  <text x="933" y="326" text-anchor="middle" fill="#c9d1d9" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="11">Archives CPU, RAM, Disk, Net</text>
+  <text x="933" y="346" text-anchor="middle" fill="#8b949e" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="10">Native in Cockpit 372</text>
+
+  <!-- Animated Flow Lines -->
+  <path d="M 190 215 L 254 215" stroke="#58a6ff" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-cyan)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 430 215 L 494 215" stroke="#d29922" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-amber)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 730 185 L 804 148" stroke="#3fb950" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-green)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+  <path d="M 730 245 L 804 292" stroke="#58a6ff" stroke-width="2.5" stroke-dasharray="6 5" fill="none" marker-end="url(#arr-cyan)">
+    <animate attributeName="stroke-dashoffset" from="22" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Traveling glowing packets (opacity 0 at start/end so static thumbnails stay clean) -->
+  <circle r="4.5" fill="#58a6ff" filter="url(#glow-blue)" opacity="0">
+    <animateMotion dur="1.8s" repeatCount="indefinite" path="M 190 215 L 254 215"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#e3b341" filter="url(#glow-blue)" opacity="0">
+    <animateMotion dur="1.8s" begin="0.4s" repeatCount="indefinite" path="M 430 215 L 494 215"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="1.8s" begin="0.4s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#3fb950" filter="url(#glow-blue)" opacity="0">
+    <animateMotion dur="2s" begin="0.8s" repeatCount="indefinite" path="M 730 185 L 804 148"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="0.8s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="4.5" fill="#39c5cf" filter="url(#glow-blue)" opacity="0">
+    <animateMotion dur="2s" begin="1s" repeatCount="indefinite" path="M 730 245 L 804 292"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2s" begin="1s" repeatCount="indefinite"/>
+  </circle>
+</svg>
